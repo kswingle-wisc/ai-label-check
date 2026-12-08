@@ -109,6 +109,7 @@ a{color:var(--accent)}
       <button class="mode" id="m-practice" type="button" aria-pressed="true">Practice on 6 examples</button>
       <button class="mode" id="m-own" type="button" aria-pressed="false">Check my own ad</button>
     </div>
+    <p class="small" style="margin:10px 0 0;text-align:right"><button class="btn ghost" id="reset" type="button" style="padding:6px 12px;font-size:.85rem">Reset everything</button></p>
   </header>
   <div id="stage"></div>
   <details>
@@ -255,6 +256,7 @@ document.addEventListener("click",e=>{
     if(pi<N-1){pi++;ans=[null,null,null];uns=[false,false,false];note="";revealed=false;msg="";}else{done=true;}
     render();window.scrollTo({top:0});
   }else if(id==="toOwn"){setMode("own");}
+  else if(id==="reset"){pi=0;ans=[null,null,null];uns=[false,false,false];note="";revealed=false;results=[];done=false;msg="";own=[0,0,0];setMode("practice");window.scrollTo({top:0});}
   else if(id==="again"){pi=0;ans=[null,null,null];uns=[false,false,false];note="";revealed=false;results=[];done=false;msg="";render();}
   else if(id==="copyRes"){
     const yn=v=>v?"Yes":"No", names=["Q1 (says AI)","Q2 (says what the AI did)","Q3 (easy to see)"];
